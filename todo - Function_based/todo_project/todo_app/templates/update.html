@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+{% extends 'base.html' %}
+
+{% block content %}
+<form method="post">
+    {% csrf_token %}
+<div class="container mt-5">
+
+    <!-- Heading -->
+    <div class="mb-4">
+        <h2 class="fw-bold">✏️ Update Task</h2>
+        <p class="text-muted">
+            Update your task details below.
+        </p>
+    </div>
+
+    <!-- Card -->
+    <div class="card shadow-sm border-0 rounded-4">
+        <div class="card-body p-4">
+
+            <form method="post">
+                {% csrf_token %}
+
+                <!-- Title -->
+                <div class="mb-3">
+                    <label for="title" class="form-label fw-semibold">
+                        Task Title
+                    </label>
+                    <input
+                        type="text"
+                        class="form-control form-control-lg"
+                        id="title"
+                        name="title"
+                        placeholder="Enter new title"
+                        value="{{ task.title }}"
+                    >
+                </div>
+
+                <!-- Description -->
+                <div class="mb-4">
+                    <label for="description" class="form-label fw-semibold">
+                        Description
+                    </label>
+                    <textarea
+                        class="form-control"
+                        id="description"
+                        name="description"
+                        rows="5"
+                        placeholder="Enter new description..."
+                    >{{ task.description }}</textarea>
+                </div>
+
+                <!-- Buttons -->
+                <div class="d-flex justify-content-between">
+
+                    <a href="{% url 'task_list' %}" class="btn btn-outline-secondary">
+                        Cancel
+                    </a>
+
+                    <button type="submit" class="btn btn-primary px-4">
+                        💾 Save Changes
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+</form>
+{% endblock %}
